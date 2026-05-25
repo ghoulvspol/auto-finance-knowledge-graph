@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新能源车专属金融 - 汽车金融业务体系知识库</title>
+<link rel="icon" type="image/svg+xml" href="/auto-finance-knowledge-graph/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/auto-finance-knowledge-graph/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/auto-finance-knowledge-graph/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/auto-finance-knowledge-graph/assets/favicon-180.png">
+<link rel="shortcut icon" href="/auto-finance-knowledge-graph/assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#FBF8F4;
+  --bg2:#F5EDE4;
+  --text:#2D1B0E;
+  --text2:#6B5744;
+  --orange:#B45309;
+  --orange-dark:#92400E;
+  --orange-light:#F59E0B;
+  --orange-glow:rgba(180,83,9,.12);
+  --orange-soft:#FEF3C7;
+  --dark:#1C1108;
+  --dark-light:#2D1B0E;
+  --dark-mid:#4A3520;
+  --cream:#FDF8F0;
+  --border:#E8DDD0;
+  --card:#FFFFFF;
+  --link:#D97706;
+  --serif:'Noto Serif SC','Crimson Pro',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  --sidebar-w:260px;
+}
+
+html{font-size:15px;scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  color:var(--text);
+  background:var(--bg);
+  display:flex;
+  min-height:100vh;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:var(--sidebar-w);
+  background:var(--dark);
+  position:fixed;top:0;left:0;bottom:0;
+  overflow-y:auto;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+}
+.sidebar-header{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{
+  color:#fff;
+  font-size:17px;
+  font-weight:700;
+  text-decoration:none;
+  letter-spacing:.5px;
+  font-family:var(--serif);
+  display:block;
+}
+.logo:hover{color:var(--orange-light)}
+
+.sidebar-nav{flex:1;padding:8px 0;overflow-y:auto}
+.sidebar-nav::-webkit-scrollbar{width:4px}
+.sidebar-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:2px}
+
+.nav-link{
+  display:block;
+  padding:6px 16px;
+  color:#cbd5e1;
+  text-decoration:none;
+  font-size:13px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  border-left:3px solid transparent;
+  transition:all .15s;
+}
+.nav-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-link.active{
+  color:#fff;
+  background:rgba(180,83,9,.15);
+  border-left-color:var(--orange);
+  font-weight:600;
+}
+.nav-home{font-size:14px;padding:10px 16px;font-weight:500;margin-bottom:4px}
+.nav-changelog{
+  margin-top:auto;
+  padding:14px 16px;
+  font-size:12px;
+  color:rgba(255,255,255,.4);
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.nav-changelog:hover{color:rgba(255,255,255,.7)}
+.nav-changelog.active{color:var(--orange-light)}
+.sidebar-nav{display:flex;flex-direction:column;height:100%}
+
+.nav-group{margin-bottom:2px}
+.nav-group-title{
+  padding:8px 16px;
+  color:#cbd5e1;
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  user-select:none;
+  transition:color .15s;
+}
+.nav-group-title:hover{color:#fff}
+.caret{
+  display:inline-block;
+  width:0;height:0;
+  border-left:5px solid #cbd5e1;
+  border-top:4px solid transparent;
+  border-bottom:4px solid transparent;
+  transition:transform .2s;
+}
+.nav-group.open .nav-group-title .caret{transform:rotate(90deg);border-left-color:#fff}
+.nav-group-title .badge{
+  margin-left:auto;
+  background:rgba(255,255,255,.1);
+  color:#cbd5e1;
+  font-size:11px;
+  padding:1px 6px;
+  border-radius:8px;
+  font-weight:400;
+}
+.nav-group-items{display:none;padding-left:8px}
+.nav-group.open .nav-group-items{display:block}
+
+.hamburger{
+  display:none;
+  position:fixed;
+  top:12px;left:12px;
+  z-index:200;
+  background:var(--dark);
+  color:#fff;
+  border:none;
+  font-size:20px;
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* ===== MAIN ===== */
+.main{
+  margin-left:max(var(--sidebar-w), calc((100vw - 1160px) / 2));
+  flex:1;
+  position:relative;
+  max-width:1160px;
+  padding:0;
+}
+
+.main::after{
+  content:'';
+  position:fixed;
+  top:0;left:var(--sidebar-w);right:0;bottom:0;
+  pointer-events:none;
+  opacity:.03;
+  z-index:999;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== FAV / BOOKMARK BUTTON ===== */
+.fav-wrap{
+  position:absolute;
+  top:24px;right:48px;
+  z-index:50;
+}
+.fav-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 18px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  color:var(--orange);
+  font-size:16px;
+  cursor:pointer;
+  transition:all .25s;
+  font-family:var(--sans);
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+.fav-btn:hover{
+  border-color:var(--orange);
+  box-shadow:0 4px 16px var(--orange-glow);
+  transform:translateY(-1px);
+}
+.fav-label{
+  font-size:13px;
+  color:var(--text2);
+  font-weight:500;
+}
+.fav-btn:hover .fav-label{color:var(--orange)}
+.fav-pop{
+  display:none;
+  position:absolute;
+  right:0;top:48px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  box-shadow:0 8px 32px rgba(0,0,0,.12);
+  font-size:13px;
+  min-width:240px;
+  z-index:51;
+  color:var(--text);
+  line-height:1.6;
+}
+.fav-pop.show{display:block}
+.fav-pop kbd{
+  background:var(--bg2);
+  padding:2px 7px;
+  border-radius:4px;
+  font-size:12px;
+  border:1px solid var(--border);
+  font-family:var(--sans);
+  color:var(--dark);
+  font-weight:600;
+}
+.fav-pop-copy{
+  display:block;
+  width:100%;
+  margin-top:10px;
+  padding:8px 0;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:6px;
+  color:var(--text2);
+  font-size:12px;
+  cursor:pointer;
+  text-align:center;
+  transition:all .15s;
+  font-family:var(--sans);
+}
+.fav-pop-copy:hover{
+  border-color:var(--orange);
+  color:var(--orange);
+}
+.fav-pop-copy.copied{
+  background:#FEF3C7;
+  border-color:#FCD34D;
+  color:#D97706;
+}
+
+@media(max-width:768px){
+  .fav-wrap{right:16px;top:12px}
+  .fav-btn{padding:6px 14px}
+  .fav-label{font-size:12px}
+}
+
+/* ===== CHANGELOG ===== */
+.article.changelog h2{
+  border-bottom-color:var(--orange);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.version{
+  display:inline-flex;
+  align-items:center;
+  background:var(--orange);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  padding:3px 11px;
+  border-radius:6px;
+  font-family:var(--sans);
+  letter-spacing:.3px;
+}
+.changelog-date{
+  font-size:14px;
+  color:var(--text2);
+  font-weight:500;
+  font-family:var(--sans);
+}
+.change-list{list-style:none;padding:0;margin:16px 0}
+.change-list li{
+  padding:10px 0 10px 18px;
+  position:relative;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+  line-height:1.75;
+}
+.change-list li:last-child{border-bottom:none}
+.change-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:20px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--orange);
+}
+.change-type{
+  display:inline-block;
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:4px;
+  color:#fff;
+  font-weight:600;
+  margin-right:8px;
+  font-family:var(--sans);
+  vertical-align:1px;
+  letter-spacing:.2px;
+}
+.change-type.feat{background:#059669}
+.change-type.fix{background:#dc2626}
+.change-type.plan{background:#3b82f6}
+.change-list li strong{color:var(--dark);font-weight:700}
+
+/* ===== ARTICLE ===== */
+.article{max-width:820px;padding:48px 48px 80px}
+.meta{
+  font-size:13px;
+  color:var(--text2);
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.type-badge{
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:4px;
+  color:#fff;
+  font-weight:600;
+}
+.type-概念{background:#B45309}
+.type-产品{background:#0E7490}
+.type-公司{background:#7C3AED}
+.type-人物{background:#BE185D}
+.type-方法{background:#059669}
+.type-素材{background:#6B6560}
+.type-索引{background:#6B6560}
+
+.article h1{
+  font-family:var(--serif);
+  font-size:28px;
+  line-height:1.3;
+  margin-bottom:24px;
+  font-weight:900;
+  color:var(--dark);
+  letter-spacing:-.5px;
+}
+.article h2{
+  font-family:var(--serif);
+  font-size:21px;
+  margin:36px 0 14px;
+  padding-bottom:8px;
+  border-bottom:2px solid var(--border);
+  font-weight:700;
+  color:var(--dark);
+}
+.article h3{
+  font-family:var(--serif);
+  font-size:17px;
+  margin:24px 0 10px;
+  font-weight:600;
+  color:var(--dark-light);
+}
+.article p{margin:10px 0}
+.article ul,.article ol{padding-left:24px;margin:10px 0}
+.article li{margin:4px 0}
+
+.article a{
+  color:var(--link);
+  text-decoration:none;
+  background:linear-gradient(to bottom,transparent 60%,var(--orange-glow) 60%);
+  transition:background .2s;
+}
+.article a:hover{background:linear-gradient(to bottom,transparent 40%,rgba(180,83,9,.2) 40%)}
+
+.article blockquote{
+  background:var(--orange-soft);
+  border-left:4px solid var(--orange);
+  padding:14px 20px;
+  margin:16px 0;
+  border-radius:0 8px 8px 0;
+  font-style:italic;
+  color:#7C2D12;
+  font-family:var(--serif);
+}
+.article blockquote p{margin:0}
+.article blockquote a{background:none;color:var(--orange)}
+.article blockquote a:hover{text-decoration:underline}
+
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 12px;text-align:left}
+.article th{background:var(--bg2);font-weight:600;color:var(--dark)}
+.article strong{font-weight:700}
+.article hr{border:none;border-top:1px solid var(--border);margin:32px 0}
+.article code{
+  background:var(--bg2);
+  padding:2px 6px;
+  border-radius:3px;
+  font-size:13px;
+  font-family:'SF Mono',Menlo,Consolas,monospace;
+  color:#7C2D12;
+}
+
+/* ===== BACKLINKS PANEL ===== */
+.main.has-backlinks{
+  display:grid;
+  grid-template-columns:minmax(0,820px) 280px;
+  gap:0 24px;
+  max-width:1160px;
+}
+.main-content{min-width:0}
+
+.backlinks-panel{
+  grid-column:2;
+  grid-row:1/-1;
+  position:sticky;
+  top:24px;
+  max-height:calc(100vh - 48px);
+  overflow-y:auto;
+  padding:24px 0 24px 20px;
+  border-left:1px solid var(--border);
+  font-size:13px;
+  align-self:start;
+}
+.backlinks-panel::-webkit-scrollbar{width:3px}
+.backlinks-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+.bl-panel-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+.bl-panel-title{
+  font-family:var(--serif);
+  font-size:14px;
+  font-weight:700;
+  color:var(--dark);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.bl-count{
+  font-size:11px;
+  background:var(--bg2);
+  padding:1px 7px;
+  border-radius:10px;
+  color:var(--text2);
+  font-weight:600;
+}
+.bl-panel-actions{display:flex;gap:4px}
+.bl-action{
+  background:none;
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:2px 8px;
+  font-size:11px;
+  color:var(--text2);
+  cursor:pointer;
+  font-family:var(--sans);
+  transition:all .15s;
+}
+.bl-action:hover{border-color:var(--orange);color:var(--orange)}
+
+.bl-group{margin-bottom:4px}
+.bl-group-header{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:5px 0;
+  width:100%;
+  text-align:left;
+  font-size:13px;
+  font-family:var(--sans);
+}
+.bl-group-header:hover{background:rgba(0,0,0,.02);border-radius:4px}
+
+.bl-caret{
+  display:inline-block;
+  width:0;height:0;
+  border:4px solid transparent;
+  border-left:5px solid var(--text2);
+  transition:transform .15s;
+  flex-shrink:0;
+}
+.bl-group.open .bl-caret{transform:rotate(90deg)}
+
+.bl-source-name{
+  color:var(--dark);
+  font-weight:600;
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.bl-mention-cat{
+  font-size:10px;
+  color:var(--text2);
+  background:var(--bg2);
+  padding:0 5px;
+  border-radius:8px;
+  flex-shrink:0;
+  margin-left:4px;
+}
+
+.bl-snippets{display:none;padding:4px 0 4px 14px}
+.bl-group.open .bl-snippets{display:block}
+
+.bl-snippet{
+  padding:6px 0;
+  border-bottom:1px solid var(--border);
+  line-height:1.6;
+  color:var(--text2);
+  font-size:12px;
+}
+.bl-snippet:last-child{border-bottom:none}
+.bl-go-link{
+  display:inline-block;
+  font-size:11px;
+  color:var(--link);
+  text-decoration:none;
+  padding:4px 0 2px;
+  font-weight:600;
+  transition:color .15s;
+}
+.bl-go-link:hover{color:var(--orange);text-decoration:underline}
+
+/* ===== HOMEPAGE ===== */
+.hero-section{
+  position:relative;
+  padding:72px 48px 56px;
+  max-width:900px;
+  margin:0 auto;
+}
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:20px;
+  opacity:0;
+  animation:fadeUp .6s ease forwards;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--orange)}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(32px,5vw,48px);
+  font-weight:900;
+  line-height:1.25;
+  letter-spacing:-1px;
+  color:var(--dark);
+  margin-bottom:6px;
+  opacity:0;
+  animation:fadeUp .6s ease .1s forwards;
+}
+.hero-title .orange{color:var(--orange)}
+.hero-sub{
+  font-size:17px;
+  color:var(--text2);
+  line-height:1.8;
+  margin-top:16px;
+  max-width:640px;
+  font-family:var(--serif);
+  font-weight:400;
+  opacity:0;
+  animation:fadeUp .6s ease .2s forwards;
+}
+.hero-sub b{color:var(--dark);font-weight:700}
+
+.stats-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  max-width:900px;
+  margin:0 auto 48px;
+  padding:0 48px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  opacity:0;
+  animation:fadeUp .6s ease .3s forwards;
+}
+.stat-item{
+  text-align:center;
+  padding:28px 12px;
+  position:relative;
+  transition:background .3s;
+  text-decoration:none;
+  color:inherit;
+}
+.stat-item:not(:last-child)::after{
+  content:'';
+  position:absolute;
+  right:0;top:20%;
+  height:60%;
+  width:1px;
+  background:var(--border);
+}
+.stat-item:hover{background:var(--orange-glow)}
+.stat-num{
+  font-family:var(--serif);
+  font-size:42px;
+  font-weight:900;
+  color:var(--dark);
+  line-height:1;
+  margin-bottom:6px;
+  letter-spacing:-2px;
+}
+.stat-label{
+  font-size:13px;
+  color:var(--text2);
+  font-weight:500;
+  letter-spacing:.5px;
+}
+
+.main-inner{max-width:900px;padding:0 48px 80px;margin:0 auto}
+
+.nav-cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:56px;
+  opacity:0;
+  animation:fadeUp .6s ease .4s forwards;
+}
+.nav-card{
+  position:relative;
+  padding:28px 20px 24px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  text-decoration:none;
+  transition:all .3s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+  display:block;
+  color:inherit;
+}
+.nav-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:var(--orange);
+  opacity:0;
+  transition:opacity .3s;
+}
+.nav-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px rgba(0,0,0,.08);
+  border-color:var(--orange-light);
+}
+.nav-card:hover::before{opacity:1}
+.nav-card-icon{font-size:32px;margin-bottom:14px;display:block;line-height:1}
+.nav-card-title{
+  font-family:var(--serif);
+  font-size:16px;
+  font-weight:700;
+  color:var(--dark);
+  margin-bottom:4px;
+}
+.nav-card-sub{font-size:13px;color:var(--text2)}
+.nav-card-arrow{
+  position:absolute;
+  bottom:20px;right:20px;
+  font-size:18px;
+  color:var(--border);
+  transition:all .3s;
+}
+.nav-card:hover .nav-card-arrow{color:var(--orange);transform:translateX(4px)}
+
+.section{margin-bottom:48px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-line{flex:1;height:1px;background:var(--border)}
+.section-title{
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:700;
+  color:var(--dark);
+  white-space:nowrap;
+}
+.section-count{
+  font-size:12px;
+  color:var(--orange);
+  font-weight:600;
+  background:var(--orange-glow);
+  padding:3px 10px;
+  border-radius:12px;
+  white-space:nowrap;
+}
+
+.tag-cloud{display:flex;flex-wrap:wrap;gap:10px}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 18px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  font-size:14px;
+  color:var(--text);
+  text-decoration:none;
+  transition:all .25s cubic-bezier(.4,0,.2,1);
+  font-weight:500;
+}
+.tag:hover{
+  border-color:var(--orange);
+  color:var(--dark);
+  box-shadow:0 4px 16px var(--orange-glow);
+  transform:translateY(-2px);
+}
+.tag-n{
+  font-size:11px;
+  font-weight:700;
+  color:#fff;
+  background:var(--orange);
+  padding:2px 8px;
+  border-radius:10px;
+  min-width:20px;
+  text-align:center;
+}
+.tag.tier-1{
+  font-size:16px;
+  padding:10px 22px;
+  font-weight:700;
+  border-color:var(--orange-light);
+  background:linear-gradient(135deg,#FFFDF5,#FFF3E8);
+}
+.tag.tier-1 .tag-n{font-size:12px;padding:3px 10px;background:var(--orange)}
+.tag.tier-2{font-size:15px;padding:9px 20px;font-weight:600}
+
+.people-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:14px;
+}
+.person-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:24px 16px 20px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  text-decoration:none;
+  transition:all .3s;
+  text-align:center;
+  color:inherit;
+}
+.person-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+  border-color:var(--orange-light);
+}
+.person-avatar{
+  width:56px;height:56px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--dark),var(--dark-light));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  margin-bottom:12px;
+  color:var(--orange-light);
+  font-family:var(--serif);
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(26,21,16,.15);
+}
+.person-name{
+  font-family:var(--serif);
+  font-size:15px;
+  font-weight:700;
+  color:var(--dark);
+  margin-bottom:4px;
+}
+.person-refs{font-size:12px;color:var(--text2)}
+
+.gold-divider{display:flex;align-items:center;gap:16px;margin:56px 0}
+.gold-divider::before,.gold-divider::after{
+  content:'';
+  flex:1;
+  height:1px;
+  background:linear-gradient(to right,transparent,var(--border),transparent);
+}
+.gold-divider-diamond{
+  width:8px;height:8px;
+  background:var(--orange);
+  transform:rotate(45deg);
+  flex-shrink:0;
+}
+
+.footer-promo{
+  position:relative;
+  overflow:hidden;
+  padding:40px;
+  background:var(--dark);
+  border-radius:20px;
+  color:#fff;
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+.footer-promo::before{
+  content:'';
+  position:absolute;
+  top:-50%;right:-20%;
+  width:400px;height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(180,83,9,.15),transparent 70%);
+}
+.promo-story{flex:1;position:relative;z-index:1;min-width:0}
+.promo-story h3{
+  font-family:var(--serif);
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:12px;
+  color:var(--orange-light);
+}
+.promo-story p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.8;margin:8px 0}
+.promo-credit{
+  margin-top:16px !important;
+  padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.12);
+  font-size:13px !important;
+}
+.promo-credit strong{color:var(--orange-light);font-weight:700}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.section{opacity:0;animation:fadeUp .5s ease forwards}
+.section:nth-child(1){animation-delay:.45s}
+.section:nth-child(2){animation-delay:.55s}
+.section:nth-child(3){animation-delay:.65s}
+.section:nth-child(4){animation-delay:.75s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .main.has-backlinks{display:block}
+  .backlinks-panel{
+    position:static;
+    max-height:none;
+    overflow-y:visible;
+    border-left:none;
+    border-top:1px solid var(--border);
+    padding:24px 16px;
+    margin-top:24px;
+    max-width:820px;
+  }
+}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform .3s}
+  .sidebar.open{transform:translateX(0)}
+  .hamburger{display:block}
+  .main{margin-left:0;max-width:100%}
+  .main::after{left:0}
+  .main.has-backlinks{display:block}
+  .article{padding:48px 16px 60px}
+  .backlinks-panel{padding:16px 12px;margin-top:16px}
+  .hero-section{padding:44px 20px 20px}
+  .hero-eyebrow{font-size:10px;margin-bottom:12px}
+  .hero-title{font-size:26px}
+  .hero-sub{font-size:14px;line-height:1.6;margin-top:10px}
+  .stats-row{padding:0 16px;margin:0 0 20px}
+  .stat-item{padding:16px 4px}
+  .stat-num{font-size:28px;letter-spacing:-1px}
+  .stat-label{font-size:11px}
+  .main-inner{padding:0 20px 60px}
+  .nav-cards{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:36px}
+  .nav-card{padding:20px 14px 18px}
+  .nav-card-icon{font-size:24px;margin-bottom:8px}
+  .nav-card-title{font-size:14px}
+  .nav-card-sub{font-size:12px}
+  .footer-promo{flex-direction:column;text-align:center;padding:28px 20px;gap:24px}
+  .people-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<button class="hamburger" aria-label="菜单" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header"><a href="/auto-finance-knowledge-graph/index.html" class="logo">汽车金融业务体系知识库</a></div>
+  <div class="sidebar-nav">
+    <a href="/auto-finance-knowledge-graph/index.html" class="nav-link nav-home">🏠 首页</a>
+<div class="nav-group open">
+  <div class="nav-group-title"><span class="caret"></span>索引<span class="badge">5</span></div>
+  <div class="nav-group-items">
+    <a href="/auto-finance-knowledge-graph/index-pages/人物索引.html" class="nav-link" title="人物索引">人物索引</a>
+    <a href="/auto-finance-knowledge-graph/index-pages/公司索引.html" class="nav-link" title="公司索引">公司索引</a>
+    <a href="/auto-finance-knowledge-graph/index-pages/核心概念索引.html" class="nav-link" title="核心概念索引">核心概念索引</a>
+    <a href="/auto-finance-knowledge-graph/index-pages/素材总览.html" class="nav-link" title="素材总览">素材总览</a>
+    <a href="/auto-finance-knowledge-graph/index-pages/金融产品索引.html" class="nav-link" title="金融产品索引">金融产品索引</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>概念<span class="badge">18</span></div>
+  <div class="nav-group-items">
+    <a href="/auto-finance-knowledge-graph/concepts/GPS追踪.html" class="nav-link" title="GPS追踪">GPS追踪</a>
+    <a href="/auto-finance-knowledge-graph/concepts/SPV.html" class="nav-link" title="SPV">SPV</a>
+    <a href="/auto-finance-knowledge-graph/concepts/不良贷款率.html" class="nav-link" title="不良贷款率">不良贷款率</a>
+    <a href="/auto-finance-knowledge-graph/concepts/以租代购.html" class="nav-link" title="以租代购">以租代购</a>
+    <a href="/auto-finance-knowledge-graph/concepts/催收体系.html" class="nav-link" title="催收体系">催收体系</a>
+    <a href="/auto-finance-knowledge-graph/concepts/利率定价.html" class="nav-link" title="利率定价">利率定价</a>
+    <a href="/auto-finance-knowledge-graph/concepts/征信体系.html" class="nav-link" title="征信体系">征信体系</a>
+    <a href="/auto-finance-knowledge-graph/concepts/残值管理.html" class="nav-link" title="残值管理">残值管理</a>
+    <a href="/auto-finance-knowledge-graph/concepts/汽车贷款.html" class="nav-link" title="汽车贷款">汽车贷款</a>
+    <a href="/auto-finance-knowledge-graph/concepts/汽车金融.html" class="nav-link" title="汽车金融">汽车金融</a>
+    <a href="/auto-finance-knowledge-graph/concepts/直租与回租.html" class="nav-link" title="直租与回租">直租与回租</a>
+    <a href="/auto-finance-knowledge-graph/concepts/融资租赁.html" class="nav-link" title="融资租赁">融资租赁</a>
+    <a href="/auto-finance-knowledge-graph/concepts/贷后管理.html" class="nav-link" title="贷后管理">贷后管理</a>
+    <a href="/auto-finance-knowledge-graph/concepts/贷款成数.html" class="nav-link" title="贷款成数">贷款成数</a>
+    <a href="/auto-finance-knowledge-graph/concepts/资产证券化.html" class="nav-link" title="资产证券化">资产证券化</a>
+    <a href="/auto-finance-knowledge-graph/concepts/车辆估值.html" class="nav-link" title="车辆估值">车辆估值</a>
+    <a href="/auto-finance-knowledge-graph/concepts/风控模型.html" class="nav-link" title="风控模型">风控模型</a>
+    <a href="/auto-finance-knowledge-graph/concepts/首付比例.html" class="nav-link" title="首付比例">首付比例</a>
+  </div>
+</div>
+<div class="nav-group open">
+  <div class="nav-group-title"><span class="caret"></span>产品<span class="badge">12</span></div>
+  <div class="nav-group-items">
+    <a href="/auto-finance-knowledge-graph/products/二手车贷款.html" class="nav-link" title="二手车贷款">二手车贷款</a>
+    <a href="/auto-finance-knowledge-graph/products/以租代购产品.html" class="nav-link" title="以租代购产品">以租代购产品</a>
+    <a href="/auto-finance-knowledge-graph/products/库存融资.html" class="nav-link" title="库存融资">库存融资</a>
+    <a href="/auto-finance-knowledge-graph/products/新能源车专属金融.html" class="nav-link active" title="新能源车专属金融">新能源车专属金融</a>
+    <a href="/auto-finance-knowledge-graph/products/新车贷款.html" class="nav-link" title="新车贷款">新车贷款</a>
+    <a href="/auto-finance-knowledge-graph/products/汽车抵押贷款.html" class="nav-link" title="汽车抵押贷款">汽车抵押贷款</a>
+    <a href="/auto-finance-knowledge-graph/products/经营性租赁.html" class="nav-link" title="经营性租赁">经营性租赁</a>
+    <a href="/auto-finance-knowledge-graph/products/经销商贷款.html" class="nav-link" title="经销商贷款">经销商贷款</a>
+    <a href="/auto-finance-knowledge-graph/products/融资性租赁.html" class="nav-link" title="融资性租赁">融资性租赁</a>
+    <a href="/auto-finance-knowledge-graph/products/购置税分期.html" class="nav-link" title="购置税分期">购置税分期</a>
+    <a href="/auto-finance-knowledge-graph/products/车主信用贷.html" class="nav-link" title="车主信用贷">车主信用贷</a>
+    <a href="/auto-finance-knowledge-graph/products/车险分期.html" class="nav-link" title="车险分期">车险分期</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>公司<span class="badge">12</span></div>
+  <div class="nav-group-items">
+    <a href="/auto-finance-knowledge-graph/companies/上汽通用金融.html" class="nav-link" title="上汽通用金融">上汽通用金融</a>
+    <a href="/auto-finance-knowledge-graph/companies/丰田金融.html" class="nav-link" title="丰田金融">丰田金融</a>
+    <a href="/auto-finance-knowledge-graph/companies/宝马金融.html" class="nav-link" title="宝马金融">宝马金融</a>
+    <a href="/auto-finance-knowledge-graph/companies/工商银行汽车贷款.html" class="nav-link" title="工商银行汽车贷款">工商银行汽车贷款</a>
+    <a href="/auto-finance-knowledge-graph/companies/平安银行汽车金融事业部.html" class="nav-link" title="平安银行汽车金融事业部">平安银行汽车金融事业部</a>
+    <a href="/auto-finance-knowledge-graph/companies/微众银行车主贷.html" class="nav-link" title="微众银行车主贷">微众银行车主贷</a>
+    <a href="/auto-finance-knowledge-graph/companies/易鑫集团.html" class="nav-link" title="易鑫集团">易鑫集团</a>
+    <a href="/auto-finance-knowledge-graph/companies/比亚迪汽车金融.html" class="nav-link" title="比亚迪汽车金融">比亚迪汽车金融</a>
+    <a href="/auto-finance-knowledge-graph/companies/灿谷.html" class="nav-link" title="灿谷">灿谷</a>
+    <a href="/auto-finance-knowledge-graph/companies/瓜子金融.html" class="nav-link" title="瓜子金融">瓜子金融</a>
+    <a href="/auto-finance-knowledge-graph/companies/美利车金融.html" class="nav-link" title="美利车金融">美利车金融</a>
+    <a href="/auto-finance-knowledge-graph/companies/蔚来金融.html" class="nav-link" title="蔚来金融">蔚来金融</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>人物<span class="badge">8</span></div>
+  <div class="nav-group-items">
+    <a href="/auto-finance-knowledge-graph/people/吕国文.html" class="nav-link" title="吕国文">吕国文</a>
+    <a href="/auto-finance-knowledge-graph/people/姚劲波.html" class="nav-link" title="姚劲波">姚劲波</a>
+    <a href="/auto-finance-knowledge-graph/people/张序安.html" class="nav-link" title="张序安">张序安</a>
+    <a href="/auto-finance-knowledge-graph/people/曾庆洪.html" class="nav-link" title="曾庆洪">曾庆洪</a>
+    <a href="/auto-finance-knowledge-graph/people/李斌.html" class="nav-link" title="李斌">李斌</a>
+    <a href="/auto-finance-knowledge-graph/people/杨浩涌.html" class="nav-link" title="杨浩涌">杨浩涌</a>
+    <a href="/auto-finance-knowledge-graph/people/王传福.html" class="nav-link" title="王传福">王传福</a>
+    <a href="/auto-finance-knowledge-graph/people/王辉.html" class="nav-link" title="王辉">王辉</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>素材<span class="badge">0</span></div>
+  <div class="nav-group-items">
+  </div>
+</div>
+
+  </div>
+</aside>
+<main class="main has-backlinks">
+<div class="main-content article"><div class="meta"><span class="type-badge type-产品">产品</span></div>
+<h1 id="_1">新能源车专属金融</h1>
+<p>新能源车专属金融是针对新能源汽车（纯电动、插电混动、增程式等）的特殊金融产品和服务方案。新能源车在技术特性、残值走势、政策环境等方面与传统燃油车存在显著差异，因此需要量身定制的金融解决方案。</p>
+<h2 id="_2">产品定义</h2>
+<p>新能源车专属金融并非单一产品，而是围绕新能源汽车特点设计的一系列金融产品和服务的总称，包括但不限于：</p>
+<ul>
+<li>新能源车专属贷款产品</li>
+<li>电池租赁（BaaS，Battery as a Service）</li>
+<li>车电分离金融方案</li>
+<li>新能源车<a href="/auto-finance-knowledge-graph/products/以租代购产品.html">以租代购产品</a></li>
+<li>新能源车<a href="/auto-finance-knowledge-graph/products/经营性租赁.html">经营性租赁</a></li>
+<li>新能源车<a href="/auto-finance-knowledge-graph/products/融资性租赁.html">融资性租赁</a></li>
+</ul>
+<h2 id="_3">新能源车金融特点</h2>
+<p>新能源车金融与传统燃油车金融的核心差异：</p>
+<h3 id="_4">残值不确定性</h3>
+<p><a href="/auto-finance-knowledge-graph/concepts/残值管理.html">残值管理</a>是新能源车金融最大的挑战：</p>
+<p><strong>残值不确定的原因</strong>：<br />
+- <strong>电池衰减</strong>：动力电池容量随使用时间和充放电次数下降<br />
+- <strong>技术迭代快</strong>：续航里程、充电速度等技术指标快速提升，旧款车型贬值加速<br />
+- <strong>市场数据不足</strong>：新能源二手车交易历史短，缺乏成熟的估值模型<br />
+- <strong>政策依赖</strong>：补贴退坡、牌照政策变化影响车辆价值<br />
+- <strong>品牌分化</strong>：头部品牌保值率高，长尾品牌残值堪忧</p>
+<p><strong>对金融产品的影响</strong>：<br />
+- <a href="/auto-finance-knowledge-graph/concepts/首付比例.html">首付比例</a>通常高于同价位燃油车<br />
+- <a href="/auto-finance-knowledge-graph/concepts/利率定价.html">利率定价</a>中包含更高的残值风险溢价<br />
+- 贷款期限可能缩短（3-4年vs燃油车5年）<br />
+- <a href="/auto-finance-knowledge-graph/concepts/车辆估值.html">车辆估值</a>模型需要专门开发</p>
+<h3 id="_5">电池因素</h3>
+<p>电池是新能源车的核心部件，也是金融产品设计的关键变量：</p>
+<ul>
+<li><strong>电池成本占比高</strong>：电池成本占整车成本的30%-40%</li>
+<li><strong>电池衰减风险</strong>：影响车辆残值和使用价值</li>
+<li><strong>电池保修政策</strong>：通常8年/15万公里质保</li>
+<li><strong>换电模式</strong>：部分品牌支持换电，改变了金融产品结构</li>
+</ul>
+<h2 id="_6">电池租赁模式</h2>
+<p>电池租赁（BaaS，Battery as a Service）是新能源车金融的创新模式：</p>
+<p><strong>模式定义</strong>：<br />
+- 车辆和电池分开定价和销售<br />
+- 消费者购买不含电池的车身<br />
+- 电池以租赁方式使用，按月支付租金<br />
+- 可根据需求灵活选择电池容量</p>
+<p><strong>代表案例</strong>：<br />
+- <a href="/auto-finance-knowledge-graph/companies/蔚来金融.html">蔚来金融</a>的BaaS模式：购车时不购买电池，每月支付电池租赁费</p>
+<p><strong>对消费者的影响</strong>：<br />
+- 降低购车门槛（电池价格通常降低7-12.8万元）<br />
+- 每月电池租金约980-1680元（按容量不同）<br />
+- 可灵活升级电池包<br />
+- 消除电池衰减焦虑</p>
+<p><strong>对金融产品的影响</strong>：<br />
+- 车辆贷款金额降低（不含电池）<br />
+- 电池租赁作为独立金融产品<br />
+- <a href="/auto-finance-knowledge-graph/concepts/残值管理.html">残值管理</a>风险降低（电池风险转移）<br />
+- 车电分离需要法律和登记制度支持</p>
+<h2 id="_7">残值不确定性</h2>
+<p>新能源车残值的量化分析：</p>
+<p><strong>保值率参考</strong>（3年保值率）：<br />
+| 品牌类型 | 保值率参考 | 说明 |<br />
+|----------|-----------|------|<br />
+| 头部品牌（特斯拉、比亚迪） | 55%-65% | 品牌效应+技术领先 |<br />
+| 新势力头部（蔚来、理想） | 50%-60% | 品牌认知度提升中 |<br />
+| 传统车企新能源 | 45%-55% | 依赖品牌积淀 |<br />
+| 长尾品牌 | 30%-45% | 残值风险高 |</p>
+<p><strong>影响残值的因素</strong>：<br />
+- 品牌和车型热度<br />
+- 电池健康度（SOH，State of Health）<br />
+- 续航里程和技术代际<br />
+- 充电便利性（超充网络覆盖）<br />
+- 二手车市场供需关系</p>
+<h2 id="_8">政策补贴影响</h2>
+<p>新能源汽车政策对金融产品的影响：</p>
+<p><strong>购车补贴</strong>：<br />
+- 中央和地方财政补贴（已逐步退坡）<br />
+- 补贴影响车辆定价和<a href="/auto-finance-knowledge-graph/concepts/首付比例.html">首付比例</a>计算<br />
+- 补贴发放时间差影响经销商现金流</p>
+<p><strong>税收优惠</strong>：<br />
+- 购置税减免（影响<a href="/auto-finance-knowledge-graph/products/购置税分期.html">购置税分期</a>需求）<br />
+- 车船税减免<br />
+- 企业购车加速折旧</p>
+<p><strong>牌照政策</strong>：<br />
+- 限购城市新能源牌照优惠<br />
+- 绿牌政策促进新能源车销售<br />
+- 牌照价值影响车辆金融价值</p>
+<p><strong>双积分政策</strong>：<br />
+- 影响车企的生产策略和定价<br />
+- 间接影响金融产品的定价空间</p>
+<h2 id="_9">车企金融布局</h2>
+<p>新能源车企纷纷布局金融业务：</p>
+<p><strong>蔚来</strong>：<br />
+- <a href="/auto-finance-knowledge-graph/companies/蔚来金融.html">蔚来金融</a>：BaaS电池租赁、购车金融方案<br />
+- 用户运营与金融深度结合</p>
+<p><strong>比亚迪</strong>：<br />
+- <a href="/auto-finance-knowledge-graph/companies/比亚迪汽车金融.html">比亚迪汽车金融</a>：自有汽车金融公司<br />
+- 新能源车金融龙头</p>
+<p><strong>特斯拉</strong>：<br />
+- 自有金融方案<br />
+- 直营模式下的金融服务</p>
+<p><strong>小鹏、理想等</strong>：<br />
+- 与金融机构合作推出专属方案<br />
+- 探索自营金融牌照</p>
+<p><strong>传统车企新能源</strong>：<br />
+- <a href="/auto-finance-knowledge-graph/companies/上汽通用金融.html">上汽通用金融</a>、<a href="/auto-finance-knowledge-graph/companies/丰田金融.html">丰田金融</a>、<a href="/auto-finance-knowledge-graph/companies/宝马金融.html">宝马金融</a>等已有新能源金融产品<br />
+- 依托现有金融平台快速切入</p>
+<h2 id="_10">风控创新</h2>
+<p>新能源车金融的<a href="/auto-finance-knowledge-graph/concepts/风控模型.html">风控模型</a>创新：</p>
+<p><strong>数据优势</strong>：<br />
+- 新能源车普遍配备车联网系统<br />
+- 实时采集行驶数据、充电数据、电池状态数据<br />
+- OTA远程升级和诊断</p>
+<p><strong>风控应用</strong>：<br />
+- 基于行驶数据的信用评估<br />
+- 电池健康度实时监控（替代传统<a href="/auto-finance-knowledge-graph/concepts/GPS追踪.html">GPS追踪</a>）<br />
+- 远程锁车功能（极端风控手段）<br />
+- 驾驶行为评分</p>
+<p><strong>挑战</strong>：<br />
+- 数据隐私保护<br />
+- 数据安全和防篡改<br />
+- 数据标准化和互通</p>
+<h2 id="_11">市场趋势</h2>
+<p>新能源车金融的发展趋势：</p>
+<ul>
+<li>渗透率快速提升：新能源车贷款渗透率有望超过燃油车</li>
+<li>产品创新加速：车电分离、订阅制等新模式涌现</li>
+<li>车企主导趋势：车企金融公司话语权增强</li>
+<li>数据驱动风控：车联网数据深度应用于<a href="/auto-finance-knowledge-graph/concepts/风控模型.html">风控模型</a></li>
+<li><a href="/auto-finance-knowledge-graph/concepts/残值管理.html">残值管理</a>体系逐步建立：二手车市场和评估体系成熟</li>
+<li>下沉市场拓展：从一二线城市向三四线城市延伸</li>
+</ul>
+<h2 id="_12">关联概念</h2>
+<ul>
+<li><a href="/auto-finance-knowledge-graph/companies/蔚来金融.html">蔚来金融</a> — BaaS模式的代表</li>
+<li><a href="/auto-finance-knowledge-graph/companies/比亚迪汽车金融.html">比亚迪汽车金融</a> — 新能源车金融龙头</li>
+<li><a href="/auto-finance-knowledge-graph/concepts/残值管理.html">残值管理</a> — 新能源车金融的核心挑战</li>
+<li><a href="/auto-finance-knowledge-graph/concepts/车辆估值.html">车辆估值</a> — 新能源车估值方法的创新</li>
+<li><a href="/auto-finance-knowledge-graph/concepts/首付比例.html">首付比例</a> — 新能源车首付可能更高</li>
+<li><a href="/auto-finance-knowledge-graph/concepts/利率定价.html">利率定价</a> — 包含残值风险溢价</li>
+<li><a href="/auto-finance-knowledge-graph/concepts/风控模型.html">风控模型</a> — 车联网数据驱动的创新</li>
+<li><a href="/auto-finance-knowledge-graph/concepts/GPS追踪.html">GPS追踪</a> — 被车联网数据替代或增强</li>
+<li><a href="/auto-finance-knowledge-graph/products/以租代购产品.html">以租代购产品</a> — 新能源车的低门槛选择</li>
+<li><a href="/auto-finance-knowledge-graph/products/经营性租赁.html">经营性租赁</a> — 企业新能源用车方案</li>
+<li><a href="/auto-finance-knowledge-graph/products/融资性租赁.html">融资性租赁</a> — 新能源车融资方式</li>
+<li><a href="/auto-finance-knowledge-graph/products/购置税分期.html">购置税分期</a> — 新能源车购置税减免影响</li>
+<li><a href="/auto-finance-knowledge-graph/products/新车贷款.html">新车贷款</a> — 新能源车购车贷款</li>
+<li><a href="/auto-finance-knowledge-graph/concepts/资产证券化.html">资产证券化</a> — 新能源车贷款资产的证券化</li>
+</ul></div><aside class="backlinks-panel">
+  <div class="bl-panel-header">
+    <h3 class="bl-panel-title">链接到本页 <span class="bl-count">17</span></h3>
+    <div class="bl-panel-actions">
+      <button class="bl-action bl-expand-all">展开</button>
+      <button class="bl-action bl-collapse-all">折叠</button>
+    </div>
+  </div>
+  <div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">欢迎</span>
+    <span class="bl-mention-cat"></span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…管理的核心逻辑  如果你想了解产品设计： - 从新车贷款和二手车贷款开始，了解主流产品 - 阅读新能源车专属金融，了解创新产品方向 - 关注以租代购产品，了解商业模式创新  如果你想了解行业格局： - 浏览[[公司索…</div>
+    <a href="/auto-finance-knowledge-graph/index.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">二手车贷款</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…续增长，带动贷款需求 - 平台化、标准化程度提升，信息不对称逐步缓解 - 大数据和AI技术改善车辆估值精度 - 新能源车专属金融延伸至二手新能源车 - 行业监管趋严，合规成本上升  ## 关联概念  - 新车贷款 — 对标产品，二手车贷款条…</div>
+    <a href="/auto-finance-knowledge-graph/products/二手车贷款.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">以租代购产品</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…信息披露要求更严格 - 技术手段提升（大数据风控模型、GPS追踪） - 从粗放扩张转向精细化运营 - 与新能源车专属金融结合（电池租赁模式的借鉴）  ## 关联概念  - 融资性租赁 — 以租代购的法律本质 - 经营性租赁…</div>
+    <a href="/auto-finance-knowledge-graph/products/以租代购产品.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">新车贷款</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…：  - 厂商系汽车贷款贴息力度加大，实际利率持续下行 - 数字化审批流程普及，审批时效从数天缩短至数小时 - 新能源车专属金融产品创新加速 - 下沉市场（三四线城市）渗透率提升空间大  ## 风险要点  新车贷款的主要风险包括： - **信用风险…</div>
+    <a href="/auto-finance-knowledge-graph/products/新车贷款.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">经营性租赁</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…- 以租代购产品 — 经营性租赁的消费端变体 - 库存融资 — 经营性租赁公司为获取车辆的融资需求 - 新能源车专属金融 — 新能源车经营性租赁的特殊性 - 车辆估值 — 到期退还时的残值评估 - 贷后管理 — 租赁期间的车…</div>
+    <a href="/auto-finance-knowledge-graph/products/经营性租赁.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">购置税分期</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…元 |  新能源车购置税政策： - 新能源汽车享受购置税减免政策 - 具体减免额度和条件随政策调整 - 这影响了新能源车专属金融的购置税分期需求  ## 降低购车门槛  购置税分期的核心价值在于降低购车的总首付门槛：  传统购车首付构成：…</div>
+    <a href="/auto-finance-knowledge-graph/products/购置税分期.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">上汽通用金融</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…风控模型 — 信用评估体系 - 不良贷款率 — 资产质量指标 - 征信体系 — 风控基础 - 新能源车专属金融 — 新能源转型的金融产品 - 以租代购产品 — 创新购车方案</div>
+    <a href="/auto-finance-knowledge-graph/companies/上汽通用金融.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">丰田金融</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…## 面临的挑战  - 丰田在中国市场份额面临自主品牌和新能源品牌的竞争 - 新能源转型对丰田燃油车业务的影响 - 新能源车专属金融产品的创新需要加速 - 互联网平台和银行的竞争压力 - 年轻消费者对金融产品灵活性的要求提升  ## 关联概念  - […</div>
+    <a href="/auto-finance-knowledge-graph/companies/丰田金融.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">宝马金融</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…型金融 |  ## 面临的挑战  - 中国豪华车市场竞争加剧（价格战） - 新能源转型：特斯拉、蔚来等新势力的竞争 - 新能源车专属金融产品需要持续创新 - 自主品牌高端化对豪华市场的冲击 - 年轻化客户的金融需求变化  ## 关联概念  - [[上汽通用…</div>
+    <a href="/auto-finance-knowledge-graph/companies/宝马金融.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">工商银行汽车贷款</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…- 审批效率不如互联网平台和部分股份制银行 - 产品创新相对保守 - 对长尾客群（征信瑕疵、首付不足）覆盖不足 - 新能源车专属金融产品需加强 - 互联网平台和汽车金融公司的竞争 - 利率持续下行对利润空间的压缩  ## 数字化转型  工商银行在汽车贷…</div>
+    <a href="/auto-finance-knowledge-graph/companies/工商银行汽车贷款.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">比亚迪汽车金融</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…# 经销商金融产品 - 库存融资：比亚迪经销商库存车辆融资 - 经销商贷款：建店贷款和运营资金支持 - 新能源车专属金融中的经销商支持  ### 创新产品 - 电池租赁方案（探索中） - 网约车/营运车金融方案 - 企业车队金融方案  ##…</div>
+    <a href="/auto-finance-knowledge-graph/companies/比亚迪汽车金融.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">蔚来金融</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…更多品牌借鉴 - 车联网数据在金融领域的应用深化 - 用户运营与金融的融合更加紧密 - 新能源二手车金融市场的成熟 - 新能源车专属金融产品的持续创新  ## 关联概念  - 比亚迪汽车金融 — 新能源车金融领域的最大竞争对手 - 宝马金融…</div>
+    <a href="/auto-finance-knowledge-graph/companies/蔚来金融.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">曾庆洪</span>
+    <span class="bl-mention-cat">人物</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…、维修分期等增值服务  ### 新能源汽车金融创新  面对新能源汽车的快速发展，曾庆洪积极推动金融产品创新：  - 推动新能源车专属金融产品研发，针对电动车残值特点设计专属方案 - 探索电池资产管理模式，参考李斌推动的BaaS模式…</div>
+    <a href="/auto-finance-knowledge-graph/people/曾庆洪.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">李斌</span>
+    <span class="bl-mention-cat">人物</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…BaaS降低购车门槛的关键 - 风控模型 — 电池资产风控体系建设 - 征信体系 — 用户信用评估 - 新能源车专属金融 — 新能源车的创新金融产品 - GPS追踪 — 车辆资产的风控手段  ## 关联公司  - 蔚来金融…</div>
+    <a href="/auto-finance-knowledge-graph/people/李斌.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">王传福</span>
+    <span class="bl-mention-cat">人物</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…— 供应链金融服务 - 首付比例 — 下沉市场金融方案设计 - 利率定价 — 新能源车专属定价策略 - 新能源车专属金融 — 比亚迪金融创新方向 - 征信体系 — 下沉市场征信优化 - 车辆估值 — 新能源二手车评估体系 -…</div>
+    <a href="/auto-finance-knowledge-graph/people/王传福.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">素材总览</span>
+    <span class="bl-mention-cat">索引</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…金融产品（12类）  汽车金融市场的各类产品形态，涵盖：  - 购车金融：新车贷款、二手车贷款、新能源车专属金融 - 租赁产品：经营性租赁、融资性租赁、以租代购产品 - 车主服务：[[汽车抵押…</div>
+    <a href="/auto-finance-knowledge-graph/index-pages/素材总览.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">金融产品索引</span>
+    <span class="bl-mention-cat">索引</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…公司或融资租赁公司提供，通常需要支付一定比例的首付，按月等额本息还款，是汽车金融渗透率最高的产品 - 新能源车专属金融 — 针对新能源汽车特点设计的专属金融产品，考虑电池成本、残值特点、充电基础设施等因素，通常提供更低的…</div>
+    <a href="/auto-finance-knowledge-graph/index-pages/金融产品索引.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+
+</aside>
+
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-group-title').forEach(function(el) {
+    el.addEventListener('click', function() {
+      this.parentElement.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.bl-group-header').forEach(function(header) {
+    header.addEventListener('click', function() {
+      this.closest('.bl-group').classList.toggle('open');
+    });
+  });
+
+  var favBtn = document.getElementById('fav-btn');
+  var favPop = document.getElementById('fav-pop');
+  if (favBtn && favPop) {
+    var isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+    var key = isMac ? '\u2318 + D' : 'Ctrl + D';
+    favPop.innerHTML =
+      '\u6309 <kbd>' + key + '</kbd> \u6536\u85cf\u672c\u9875\u5230\u6d4f\u89c8\u5668\u4e66\u7b7e' +
+      '<button class="fav-pop-copy" id="fav-pop-copy">\u590d\u5236\u672c\u9875\u94fe\u63a5</button>';
+
+    favBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      favPop.classList.toggle('show');
+    });
+    document.addEventListener('click', function(e) {
+      if (!favPop.contains(e.target) && e.target !== favBtn) {
+        favPop.classList.remove('show');
+      }
+    });
+
+    var copyBtn = document.getElementById('fav-pop-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          copyBtn.textContent = '\u2713 \u5df2\u590d\u5236';
+          copyBtn.classList.add('copied');
+          setTimeout(function() {
+            copyBtn.textContent = '\u590d\u5236\u672c\u9875\u94fe\u63a5';
+            copyBtn.classList.remove('copied');
+          }, 1500);
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll('.bl-expand-all').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      this.closest('.backlinks-panel').querySelectorAll('.bl-group').forEach(function(g) {
+        g.classList.add('open');
+      });
+    });
+  });
+  document.querySelectorAll('.bl-collapse-all').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      this.closest('.backlinks-panel').querySelectorAll('.bl-group').forEach(function(g) {
+        g.classList.remove('open');
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>
